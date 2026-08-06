@@ -38,7 +38,7 @@
     />
     <meta
       property="og:image"
-      content="https://somaty.pl/joanna-lichwala-terapeuta.png"
+      content="https://somaty.pl/joanna-lichwala-terapeuta.jpg"
     />
     <meta
       property="og:image:alt"
@@ -59,7 +59,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://somaty.pl/joanna-lichwala-terapeuta.png"
+      content="https://somaty.pl/joanna-lichwala-terapeuta.jpg"
     />
 
     <!-- SEO: JSON-LD structured data -->
@@ -73,7 +73,7 @@
         "url": "https://somaty.pl",
         "telephone": "+48665239599",
         "email": "joanna.lichwala@gmail.com",
-        "image": "https://somaty.pl/joanna-lichwala-terapeuta.png",
+        "image": "https://somaty.pl/joanna-lichwala-terapeuta.jpg",
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
@@ -105,7 +105,7 @@
           "@type": "Person",
           "name": "Joanna Lichwała",
           "jobTitle": "Psychoterapeutka Relacji",
-          "image": "https://somaty.pl/joanna-lichwala-terapeuta.png",
+          "image": "https://somaty.pl/joanna-lichwala-terapeuta.jpg",
           "sameAs": [
             "https://www.facebook.com/Psychoterapeutka.relacji.somaty",
             "https://www.instagram.com/psychoterapeutka.relacji/",
@@ -284,12 +284,54 @@
         }
       }
 
-      .hero-content {
+      .hero-inner {
         position: relative;
         z-index: 2;
-        text-align: center;
-        padding: 2rem;
-        max-width: 720px;
+        width: 100%;
+        max-width: calc(900px + 4rem);
+        margin: 0 auto;
+        padding: 2.5rem 2rem 5.5rem;
+        display: grid;
+        grid-template-columns: 1fr minmax(240px, 330px);
+        gap: clamp(2rem, 4vw, 3.5rem);
+        align-items: center;
+      }
+      .hero-content {
+        text-align: left;
+        max-width: 480px;
+      }
+      .hero-photo {
+        position: relative;
+        animation: fadeUp 1.2s ease-out 0.5s both;
+      }
+      .hero-photo img {
+        width: 100%;
+        max-height: 72vh;
+        object-fit: cover;
+        object-position: 50% 20%;
+        display: block;
+        filter: grayscale(15%) contrast(1.02);
+        transition: filter 0.5s;
+      }
+      .hero-photo:hover img {
+        filter: grayscale(0%) contrast(1);
+      }
+      .hero-photo::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        right: -14px;
+        bottom: -14px;
+        border: 1px solid var(--gold);
+        z-index: -1;
+        transition: all 0.4s;
+      }
+      .hero-photo:hover::before {
+        top: 9px;
+        left: 9px;
+        right: -9px;
+        bottom: -9px;
       }
       .hero-logo {
         width: min(260px, 60vw);
@@ -509,6 +551,26 @@
         color: var(--text-light);
         line-height: 1.7;
       }
+      .area-photo {
+        position: relative;
+        overflow: hidden;
+      }
+      .area-photo img {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: 50% 60%;
+        display: block;
+        filter: grayscale(12%) contrast(1.02);
+        transition:
+          filter 0.5s,
+          transform 0.6s;
+      }
+      .area-photo:hover img {
+        filter: grayscale(0%) contrast(1);
+        transform: scale(1.03);
+      }
 
       /* ===== DOSWIADCZENIE ===== */
       .experience {
@@ -518,6 +580,25 @@
         font-size: 1.02rem;
         line-height: 1.85;
         margin-bottom: 1.2rem;
+      }
+      .experience-grid {
+        display: grid;
+        grid-template-columns: 1fr minmax(220px, 300px);
+        gap: 3rem;
+        align-items: start;
+        margin-top: 0.5rem;
+      }
+      .experience-photo {
+        position: relative;
+      }
+      .experience-photo img {
+        width: 100%;
+        display: block;
+        filter: grayscale(15%) contrast(1.02);
+        transition: filter 0.5s;
+      }
+      .experience-photo:hover img {
+        filter: grayscale(0%) contrast(1);
       }
 
       /* ===== KONTAKT ===== */
@@ -584,6 +665,19 @@
         border: 1px solid rgba(184, 151, 46, 0.15);
         background: rgba(184, 151, 46, 0.03);
       }
+      .contact-photo {
+        width: 100%;
+        margin-bottom: 2rem;
+        overflow: hidden;
+        border: 1px solid rgba(184, 151, 46, 0.15);
+      }
+      .contact-photo img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        display: block;
+        filter: brightness(0.95) contrast(1.02);
+      }
       .contact-cta p {
         font-family: "Cormorant Garamond", serif;
         font-size: 1.2rem;
@@ -640,6 +734,35 @@
       }
 
       /* ===== RESPONSIVE ===== */
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+          justify-items: center;
+          gap: 1.75rem;
+          padding: 4.75rem 1.5rem 2rem;
+        }
+        .hero-content {
+          text-align: center;
+        }
+        .hero-photo {
+          max-width: 240px;
+          width: 100%;
+        }
+        .hero-photo img {
+          max-height: 30vh;
+        }
+        .hero-logo {
+          width: min(150px, 36vw);
+          margin-bottom: 1.25rem;
+        }
+        .hero-title {
+          margin-bottom: 1.25rem;
+        }
+        .hero-cta {
+          margin-top: 1.5rem;
+        }
+      }
+
       @media (max-width: 768px) {
         .nav-links {
           position: fixed;
@@ -689,6 +812,21 @@
         .areas-grid {
           grid-template-columns: 1fr;
         }
+        .area-photo {
+          min-height: 220px;
+          max-height: 300px;
+        }
+        .experience-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .experience-photo {
+          max-width: 280px;
+          margin: 0 auto;
+        }
+        .contact-cta {
+          padding: 2rem;
+        }
       }
     </style>
   </head>
@@ -716,15 +854,24 @@
 
     <!-- HERO -->
     <section class="hero" id="hero">
-      <div class="hero-content">
-        <img src="somaty_transparent.png" alt="somaTY" class="hero-logo" />
-        <h1 class="hero-name">Joanna Lichwała</h1>
-        <p class="hero-title">Psychoterapeutka Relacji</p>
-        <p class="hero-tagline">
-          Postrzegam człowieka jako nierozerwalna całość,<br />w której myśli,
-          emocje i&nbsp;ciało wzajemnie na siebie oddziałują.
-        </p>
-        <a href="#kontakt" class="hero-cta">Umów wizytę</a>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <img src="somaty_transparent.png" alt="somaTY" class="hero-logo" />
+          <h1 class="hero-name">Joanna Lichwała</h1>
+          <p class="hero-title">Psychoterapeutka Relacji</p>
+          <p class="hero-tagline">
+            Postrzegam człowieka jako nierozerwalna całość,<br />w której myśli,
+            emocje i&nbsp;ciało wzajemnie na siebie oddziałują.
+          </p>
+          <a href="#kontakt" class="hero-cta">Umów wizytę</a>
+        </div>
+        <div class="hero-photo">
+          <img
+            src="joanna-lichwala-terapeuta.jpg"
+            alt="Joanna Lichwała — Psychoterapeutka Relacji"
+            fetchpriority="high"
+          />
+        </div>
       </div>
     </section>
 
@@ -738,7 +885,7 @@
         <div class="about-grid">
           <div class="about-photo">
             <img
-              src="joanna-lichwala-terapeuta.png"
+              src="bezpieczna-autentyczna-relacja.jpg"
               alt="Joanna Lichwała — Psychoterapeutka Relacji"
               loading="lazy"
             />
@@ -833,6 +980,13 @@
               pracą, a&nbsp;życiem prywatnym.
             </p>
           </div>
+          <div class="area-photo">
+            <img
+              src="gabinet-1.jpg"
+              alt="Gabinet psychoterapii somaTY — pokój z czerwonymi fotelami i świetlikiem dachowym"
+              loading="lazy"
+            />
+          </div>
         </div>
         <p
           style="
@@ -855,30 +1009,42 @@
         <h2 class="section-heading">
           Wielowymiarowa droga<br />do psychoterapii
         </h2>
-        <p>
-          Moja wielowymiarowa droga do psychoterapii jest dziś moim ogromnym
-          zasobem. Doświadczenie zdobyte w&nbsp;korporacjach oraz instytucjach
-          publicznych pozwala mi doskonale rozumieć specyfikę stresu zawodowego
-          i&nbsp;dynamikę pracy w&nbsp;zróżnicowanych środowiskach. Rozumiem,
-          jak trudno odnaleźć balans między życiem zawodowym, a&nbsp;prywatnym
-          oraz jak skutecznie identyfikować mechanizmy prowadzące do wypalenia.
-        </p>
-        <p>
-          Z kolei wieloletnia praca jako architektki, nauczyła mnie uważności na
-          drugiego człowieka, jego indywidualne potrzeby, relacje
-          i&nbsp;estetykę przeżywania świata.
-        </p>
-        <p>
-          Swoje kompetencje stale rozwijam poprzez warsztaty i&nbsp;treningi
-          rozwojowe. Moderuję kobiece kręgi i&nbsp;praktykuję jogę.
-          W&nbsp;wolnych chwilach jestem wolontariuszką w&nbsp;ośrodku dla osób
-          w&nbsp;kryzysie uzależnienia i&nbsp;w&nbsp;gabinecie integracji
-          sensorycznej.
-        </p>
-        <p>
-          W trosce o najwyższą jakość świadczonej pomocy oraz etykę zawodową,
-          moją pracę poddaję regularnej superwizji.
-        </p>
+        <div class="experience-grid">
+          <div class="experience-text">
+            <p>
+              Moja wielowymiarowa droga do psychoterapii jest dziś moim ogromnym
+              zasobem. Doświadczenie zdobyte w&nbsp;korporacjach oraz
+              instytucjach publicznych pozwala mi doskonale rozumieć specyfikę
+              stresu zawodowego i&nbsp;dynamikę pracy w&nbsp;zróżnicowanych
+              środowiskach. Rozumiem, jak trudno odnaleźć balans między życiem
+              zawodowym, a&nbsp;prywatnym oraz jak skutecznie identyfikować
+              mechanizmy prowadzące do wypalenia.
+            </p>
+            <p>
+              Z kolei wieloletnia praca jako architektki, nauczyła mnie
+              uważności na drugiego człowieka, jego indywidualne potrzeby,
+              relacje i&nbsp;estetykę przeżywania świata.
+            </p>
+            <p>
+              Swoje kompetencje stale rozwijam poprzez warsztaty i&nbsp;treningi
+              rozwojowe. Moderuję kobiece kręgi i&nbsp;praktykuję jogę.
+              W&nbsp;wolnych chwilach jestem wolontariuszką w&nbsp;ośrodku dla
+              osób w&nbsp;kryzysie uzależnienia i&nbsp;w&nbsp;gabinecie
+              integracji sensorycznej.
+            </p>
+            <p>
+              W trosce o najwyższą jakość świadczonej pomocy oraz etykę
+              zawodową, moją pracę poddaję regularnej superwizji.
+            </p>
+          </div>
+          <div class="experience-photo">
+            <img
+              src="droga-do-psychoterapii.jpg"
+              alt="Joanna Lichwała — psychoterapeutka relacji"
+              loading="lazy"
+            />
+          </div>
+        </div>
         <div class="highlight-box">
           To zróżnicowanie pozwala mi patrzeć na wyzwania moich Klientów
           z&nbsp;szerokiej perspektywy — zarówno ludzkiej, jak
@@ -1088,6 +1254,13 @@
             </div>
           </div>
           <div class="contact-cta">
+            <div class="contact-photo">
+              <img
+                src="gabinet-2.jpg"
+                alt="Gabinet psychoterapii somaTY — pokój z żółtymi fotelami"
+                loading="lazy"
+              />
+            </div>
             <p>
               Pierwszy krok do zmiany zaczyna się od kontaktu. Zapraszam na
               wstępną rozmowę.
